@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://justpqa.github.io/al-folio/sitemap.xml
+Sitemap: https://justpqa.github.io/justpqa-blog/sitemap.xml
