@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Anh's unintuitive intuition
+subtitle: 
 
 profile:
   align: right
