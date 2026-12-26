@@ -6,7 +6,7 @@ subtitle: Anh's unintuitive intuition
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: olaf.png
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>Philadelphia, PA</p>
