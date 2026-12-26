@@ -28,4 +28,4 @@ If you stumble across this page, then hi, you can call me Anh, Andy, [justpqa](h
 
 In a previous life, I was grateful to have the chance to study in one of the [most beautiful college campus](https://wp.stolaf.edu/news/st-olaf-named-one-of-the-nations-most-beautiful-campuses) and then recently at one of [the oldest university](https://www.upenn.edu/about/history). Nowadays, I often, if not spending time working in data science, think about how can all those clean and beautiful patterns in theory can help us deal with the uncertainty and ambiguity of the real world.
 
-If you are also interested in the same questions (or my blog), or want to share other ideas (always love to learn more about other areas 😊), you can reach out to me through my [email](mailto:anhqp1211@gmail.com), [X](https://x.com/justpqa1211).
+If you are also interested or have any feedback (to some of my "slops"), or want to share other ideas (since I always love to learn more about other areas 😊), you can reach out to me through my [email](mailto:anhqp1211@gmail.com), [X](https://x.com/justpqa1211).
