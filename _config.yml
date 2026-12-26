@@ -251,6 +251,7 @@ exclude:
   - gems/
   - migrations/
   - vendor
+  - posts_tempalte
 keep_files:
   - CNAME
   - .nojekyll
