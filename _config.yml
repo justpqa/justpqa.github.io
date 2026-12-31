@@ -243,6 +243,7 @@ exclude:
   - migrations/
   - vendor
   - posts_template/
+  - content_template/
 keep_files:
   - CNAME
   - .nojekyll
