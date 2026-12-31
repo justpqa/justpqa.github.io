@@ -80,7 +80,7 @@ It is also clear that we do not "see" any other main candidates (to compare) in 
 
 This leaves us with a remaining goal, **closeness to LLM's original decisions**. As you will see in a minute, this is what "changes" our algorithm. If you think again about our previous hint: use a **references set** and compare each main text against them, one simple way that we can decide based on these auxiliary comparisons is to choose the one that **wins more** to be the larger one (if 2 Premier League teams play against each other, one would expect the higher ranked team to win against the other one.) Sounds simple right? It turns out the same algorithm is also known in the MFAS literature as the **Borda score algorithm** {% cite coppersmith2010ordering %}, and it has been shown that for the MFAS problem:
 
-$$\text{\# "changes" based on Borda} \le 5 \times \text{(min \# "changes" possible)}$$
+$$\#\,\text{“changes” based on Borda} \le 5 \times (\min \#\,\text{“changes” possible})$$
 
 (here changes are for example when the LLM decides $$A > B$$ but through our algorithm it is $$A < B$$)
 
@@ -92,7 +92,7 @@ $$\text{\# "changes" based on Borda} \le 5 \times \text{(min \# "changes" possib
 
 When I look into this problem and try to adapt this idea with GPT-6 Sol, it actually found that the original proof can be modified a little bit so that **in expectation**[^1], we can achieve something similar (full proof is on this [repo](https://github.com/justpqa/trust-wrapper)), with **some extra loss** due to our setting being harder[^2]. Specifically:
 
-$$E[\text{\# "changes" based on Borda}] \le 5 E[\text{min \# "changes"}] + \text{Extra loss}$$
+$$E[\#\,\text{“changes” based on Borda}] \le 5 E[\min \#\,\text{“changes”}] + \text{Extra loss}$$
 
 Based on this, we have developed a first version of what I would call a **wrapper** on top of an LLM to ensure a **consistent ranking** while also **not disagree too much** with the original LLM. We called this wrapper the **BordaWrapper**, named by the original algorithm that inspired it.
 
@@ -106,11 +106,11 @@ But this is not the only algorithms that we can modify from the MFAS version to 
 
 It has been proved in the same work {% cite ailon2008aggregating %} that these extra works could help us achieve a better **closeness guarantee**, but now **in expectation on random pivots choices**:
 
-$$E[\text{\# "changes" from Kwiksort}] \le 3 \times \text{(min \# "changes" possible)}$$
+$$E[\#\,\text{“changes” from KwikSort}] \le 3 \times (\min \#\,\text{“changes” possible})$$
 
 and with similar methods that we used for BordaWrapper, we can also show that this algorithm (which we called it **KwikSortWrapper**) can achieve similar guarantee[^3]:
 
-$$E[\text{\# "changes" from Kwiksort}] \le 3 E[\text{min \# "changes"}] + \text{Extra loss}$$
+$$E[\#\,\text{“changes” from KwikSort}] \le 3 E[\min \#\,\text{“changes”}] + \text{Extra loss}$$
 
 In one of my preliminary experiments, in which I ask the LLM a simple question: Which city would they prefer to live in, and we are given a big pool of ~400 cities to draw **main cities** to compare against and draw the **reference set** for auxiliary comparisons[^4], we found that we correctly bound the performance of these algorithms, but with some gaps in which we are interested in explaining in future work:
 
@@ -143,6 +143,18 @@ Overall, we can actually have a few new ways to beat inconsistencies in LLM-as-a
 [^4]: For this experiment, we do 5 rounds: each round we draw 20 random cities i.i.d from the set, and we do 5 random draws of references set to perform each algorithm 5 times. Finally we calculate the average disagreements in each round as well as the overall average disagreements.
 
 <style>
+  .post-content figure img {
+    display: block;
+    width: 70%;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 575px) {
+    .post-content figure img {
+      width: 100%;
+    }
+  }
+
   .footnotes {
     margin-top: 2.5rem;
     padding-top: 1rem;
