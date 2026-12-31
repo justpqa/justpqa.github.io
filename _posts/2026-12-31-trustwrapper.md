@@ -188,7 +188,26 @@ Overall, we can actually have a few new ways to beat inconsistencies in LLM-as-a
   }
 
   .publications ol.bibliography {
-    list-style: decimal;
-    padding-left: 1.5rem;
+    list-style: none;
+    padding-left: 0;
+    counter-reset: reference;
+  }
+
+  .publications ol.bibliography li {
+    position: relative;
+    padding-left: 2.5rem;
+    counter-increment: reference;
+  }
+
+  .publications ol.bibliography li::before {
+    content: "[" counter(reference) "]";
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  /* hide the empty thumbnail column so each number sits beside its title */
+  .publications ol.bibliography li .abbr {
+    display: none;
   }
 </style>
