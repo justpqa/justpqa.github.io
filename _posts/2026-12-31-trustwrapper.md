@@ -1,7 +1,7 @@
 ---
 layout: post
 title: A simple way to fix LLM-as-a-Judge
-date: 2026-12-31 12:00:00
+date: 2026-12-31 00:00:00
 description: A simple wrapper to fix inconsistency in LLM-as-a-Judge
 tags: Algorithms ML LLM
 categories: ML
